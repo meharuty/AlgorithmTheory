@@ -29,7 +29,7 @@ def boyer_moore(text: str, pattern: str) -> int:
         bad_char = text[start + pos]
         chars_from_end = (p_len - 1) - pos
         if bad_char in shift_tbl:
-            jmp = shift_tbl[bad_char] - chars_from_end
+            jmp = max(1, shift_tbl[bad_char] - chars_from_end)
         else:
             jmp = p_len
         start += jmp
@@ -37,6 +37,6 @@ def boyer_moore(text: str, pattern: str) -> int:
 
 
 if __name__ == "__main__":
-    text = "abbbdxxxxx"
+    text = "ababcabcabababd"
     pattern = "ababd"
     print("First match at:", boyer_moore(text, pattern))
