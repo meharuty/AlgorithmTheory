@@ -84,6 +84,6 @@ def strassen(A, B):
     return combine_quadrants(c11, c12, c21, c22)
 
 
-A = [[1, 2], [3, 4]]
-B = [[5, 6], [7, 8]]
+A = [[1, 2, 3], [3, 4, 4], [5, 4, 7]]
+B = [[5, 6, 1], [7, 8, 4], [3, 5, 4]]
 print(strassen(A, B))
